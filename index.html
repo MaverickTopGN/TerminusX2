@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>TERMINUS PRO</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    /* --------------------------------------------- */
+    /* TERMINUS PRO - ESTILO NEGRO + VERDE ELEGANTE  */
+    /* --------------------------------------------- */
+
+    :root {
+      --bg: #050816;
+      --bg2: #0b1020;
+      --panel: #111827;
+      --panel2: #1e293b;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.18);
+      --text: #f8fafc;
+      --text-soft: #9ca3af;
+      --border: #1f2937;
+      --radius: 16px;
+      --shadow: 0 20px 40px rgba(0,0,0,0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", system-ui, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 0%, #1e293b 0%, #020617 60%);
+      color: var(--text);
+      padding: 24px;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    /* 🔁 LIGHT MODE: override variables */
+    body.light-mode {
+      --bg: #f3f4f6;
+      --bg2: #e5e7eb;
+      --panel: #ffffff;
+      --panel2: #e5e7eb;
+      --accent: #16a34a;
+      --accent-soft: rgba(34, 197, 94, 0.12);
+      --text: #020617;
+      --text-soft: #6b7280;
+      --border: #d1d5db;
+      --shadow: 0 18px 35px rgba(15,23,42,0.1);
+      background: radial-gradient(circle at 20% 0%, #e5e7eb 0%, #f9fafb 60%);
+    }
+
+    .app {
+      max-width: 1250px;
+      margin: auto;
+      animation: fade 0.4s ease-out;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+      gap: 12px;
+    }
+
+    .title {
+      font-size: 30px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: 0.8px;
+    }
+
+    .title-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 18px var(--accent);
+    }
+
+    .subtitle {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .status-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.18);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+    }
+
+    .status-pill-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .mode-toggle {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel2);
+      color: var(--text-soft);
+      font-size: 12px;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .mode-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* LAYOUT */
+    .layout {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 24px;
+    }
+
+    /* PANEL IZQUIERDO */
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg2);
+      color: var(--text-soft);
+      border: 1px solid rgba(148,163,184,0.25);
+      cursor: pointer;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      transition: 0.18s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.28);
+    }
+
+    .carpeta-total {
+      font-size: 11px;
+      color: var(--text-soft);
+      opacity: 0.8;
+      margin-bottom: 10px;
+      min-height: 14px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    select, input, textarea {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 12px;
+      width: 100%;
+      color: var(--text);
+      font-size: 13px;
+      transition: 0.18s;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--accent);
+      outline: none;
+      box-shadow: 0 0 6px rgba(34,197,94,0.4);
+    }
+
+    label {
+      margin-top: 12px;
+      display: block;
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .btn-primary {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      transition: 0.2s;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 10px 30px rgba(34,197,94,0.5);
+      transform: translateY(-1px);
+    }
+
+    .btn-icon {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      color: var(--text-soft);
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .btn-icon:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* PANEL DERECHO */
+    .summary {
+      background: var(--panel);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 16px;
+    }
+
+    .summary-item {
+      text-align: center;
+    }
+
+    .summary-label {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+
+    .summary-value {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .ing { color: #4ade80; }
+    .egr { color: #fb7185; }
+    .net { color: #cbd5e1; }
+
+    .table-wrapper {
+      background: var(--panel);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      max-height: 520px;
+      overflow: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px; /* para que en iPhone salga scroll horizontal fino */
+    }
+
+    th {
+      text-align: left;
+      padding: 8px;
+      font-size: 11px;
+      color: var(--text-soft);
+      border-bottom: 1px solid var(--border);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      vertical-align: top;
+    }
+
+    .tag-ing {
+      background: rgba(34,197,94,0.2);
+      color: #86efac;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .tag-egr {
+      background: rgba(248,113,113,0.2);
+      color: #fecaca;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .acciones {
+      display: flex;
+      gap: 6px;
+    }
+
+    .acciones button {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .acciones button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .acciones button.danger:hover {
+      border-color: #fb7185;
+      color: #fb7185;
+    }
+
+    /* --------------------------- */
+    /*   BREAKPOINTS RESPONSIVE    */
+    /* --------------------------- */
+
+    @media (max-width: 900px) {
+      body {
+        padding: 16px;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .header-right {
+        align-items: flex-start;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .summary {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+      }
+
+      .title {
+        font-size: 24px;
+      }
+
+      .panel,
+      .summary,
+      .table-wrapper {
+        padding: 14px;
+        border-radius: 14px;
+      }
+
+      .panel-title {
+        font-size: 14px;
+      }
+
+      label {
+        font-size: 11px;
+      }
+
+      select, input, textarea {
+        font-size: 12px;
+        padding: 7px 9px;
+      }
+
+      .btn-primary {
+        font-size: 12px;
+        padding: 9px 10px;
+      }
+
+      .btn-icon {
+        font-size: 12px;
+        padding: 6px 8px;
+      }
+
+      th, td {
+        font-size: 11px;
+        padding: 6px 6px;
+      }
+
+      .table-wrapper {
+        max-height: none; /* en móvil mejor dejar que crezca */
+      }
+    }
+
+    @media (max-width: 400px) {
+      .title {
+        font-size: 21px;
+      }
+      .subtitle {
+        font-size: 12px;
+      }
+      .status-pill,
+      .mode-toggle {
+        font-size: 11px;
+        padding: 4px 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div class="app">
+
+  <!-- HEADER -->
+  <header>
+    <div>
+      <div class="title">
+        <div class="title-dot"></div>
+        TERMINUS PRO
+      </div>
+      <p class="subtitle">Dashboard premium conectado a Supabase TERMINUSX</p>
+    </div>
+
+    <div class="header-right">
+      <div class="status-pill">
+        <div class="status-pill-dot"></div>
+        Online • Supabase conectado
+      </div>
+      <button id="btnTheme" class="mode-toggle">Modo claro</button>
+    </div>
+  </header>
+
+
+  <!-- LAYOUT -->
+  <div class="layout">
+
+    <!-- PANEL IZQUIERDO -->
+    <section class="panel">
+
+      <div class="panel-title">Carpetas</div>
+      <div id="tabsCarpetas" class="tabs"></div>
+      <div id="carpetaTotal" class="carpeta-total"></div>
+
+      <div class="filters">
+        <select id="selectMes"></select>
+        <select id="selectAnio"></select>
+        <button id="btnRefrescar" class="btn-icon">⟳</button>
+      </div>
+
+      <div class="panel-title" style="margin-top:18px;">Nuevo movimiento</div>
+
+      <form id="formMovimiento">
+
+        <label>Carpeta</label>
+        <select id="inputCarpeta"></select>
+
+        <label>Tipo</label>
+        <select id="inputTipo">
+          <option value="INGRESO">Ingreso</option>
+          <option value="EGRESO">Egreso</option>
+        </select>
+
+        <label>Concepto</label>
+        <input id="inputConcepto" required />
+
+        <label>Fecha</label>
+        <input type="date" id="inputFecha" />
+
+        <label>Monto</label>
+        <input type="number" id="inputMonto" required />
+
+        <label>Notas</label>
+        <textarea id="inputNotas"></textarea>
+
+        <button class="btn-primary" type="submit">Guardar</button>
+
+      </form>
+
+    </section>
+
+    <!-- PANEL DERECHO -->
+    <section>
+
+      <!-- RESUMEN -->
+      <div class="summary">
+        <div class="summary-item">
+          <div class="summary-label">Ingresos</div>
+          <div id="sumIngresos" class="summary-value ing">$0.00</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">Egresos</div>
+          <div id="sumEgresos" class="summary-value egr">$0.00</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">Neto</div>
+          <div id="sumNeto" class="summary-value net">$0.00</div>
+        </div>
+      </div>
+
+      <!-- TABLA -->
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Tipo</th>
+              <th>Concepto</th>
+              <th>Monto</th>
+              <th>Notas</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyMovimientos"></tbody>
+        </table>
+      </div>
+
+    </section>
+
+  </div> <!-- fin .layout -->
+</div> <!-- fin .app -->
+
+<!-- SUPABASE & LÓGICA TERMINUS PRO -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const { createClient } = supabase;
+
+  // 🔥 TU PROYECTO TERMINUSX
+  const supabaseUrl = "https://lljjhbtaanqigtsljmhj.supabase.co";
+  const supabaseKey =
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxsampoYnRhYW5xaWd0c2xqbWhqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjUyMTAzNjgsImV4cCI6MjA4MDc4NjM2OH0.qTZmibJ2WYj2R1Z-ZF2OVdkPBEOFtQSv9AfO5xq0YLw";
+
+  const db = createClient(supabaseUrl, supabaseKey);
+  const TABLE_NAME = "terminus_movimientos";
+
+  const CARPETAS_EGRESOS = ["OF", "PERK", "DEF", "FIN", "PRO X"];
+  const CARPETAS_INGRESOS = ["NT", "VARGAS", "ANTE"];
+  const TODAS_CARPETAS = [...CARPETAS_EGRESOS, ...CARPETAS_INGRESOS];
+
+  let esPanelGeneral = true;
+  let currentCarpeta = CARPETAS_EGRESOS[0];
+
+  const tabsCarpetas = document.getElementById("tabsCarpetas");
+  const carpetaTotal = document.getElementById("carpetaTotal");
+  const selectMes = document.getElementById("selectMes");
+  const selectAnio = document.getElementById("selectAnio");
+  const btnRefrescar = document.getElementById("btnRefrescar");
+  const btnTheme = document.getElementById("btnTheme");
+
+  const formMovimiento = document.getElementById("formMovimiento");
+  const inputCarpeta = document.getElementById("inputCarpeta");
+  const inputTipo = document.getElementById("inputTipo");
+  const inputConcepto = document.getElementById("inputConcepto");
+  const inputFecha = document.getElementById("inputFecha");
+  const inputMonto = document.getElementById("inputMonto");
+  const inputNotas = document.getElementById("inputNotas");
+
+  const sumIngresos = document.getElementById("sumIngresos");
+  const sumEgresos = document.getElementById("sumEgresos");
+  const sumNeto = document.getElementById("sumNeto");
+  const tbodyMovimientos = document.getElementById("tbodyMovimientos");
+
+  // THEME
+  function initTheme() {
+    const stored = localStorage.getItem("terminus-theme");
+    if (stored === "light") {
+      document.body.classList.add("light-mode");
+      btnTheme.textContent = "Modo oscuro";
+    } else {
+      document.body.classList.remove("light-mode");
+      btnTheme.textContent = "Modo claro";
+    }
+
+    btnTheme.addEventListener("click", () => {
+      const isLight = document.body.classList.toggle("light-mode");
+      btnTheme.textContent = isLight ? "Modo oscuro" : "Modo claro";
+      localStorage.setItem("terminus-theme", isLight ? "light" : "dark");
+    });
+  }
+
+  function formatoMonto(valor) {
+    const num = Number(valor || 0);
+    return num.toLocaleString("es-MX", {
+      style: "currency",
+      currency: "MXN",
+      minimumFractionDigits: 2,
+    });
+  }
+
+  function formatoFechaYMD(fecha) {
+    if (!fecha) return "";
+    try {
+      const d = new Date(fecha);
+      if (Number.isNaN(d.getTime())) return fecha;
+      return d.toISOString().slice(0, 10);
+    } catch {
+      return fecha;
+    }
+  }
+
+  function initCarpetas() {
+    tabsCarpetas.innerHTML = "";
+    inputCarpeta.innerHTML = "";
+
+    const btnGeneral = document.createElement("button");
+    btnGeneral.type = "button";
+    btnGeneral.className = "tab-btn" + (esPanelGeneral ? " active" : "");
+    btnGeneral.textContent = "PANEL GENERAL";
+    btnGeneral.style.width = "100%";
+    btnGeneral.addEventListener("click", () => {
+      esPanelGeneral = true;
+      currentCarpeta = null;
+      initCarpetas();
+      cargarMovimientos();
+    });
+    tabsCarpetas.appendChild(btnGeneral);
+
+    function agregarEtiqueta(texto) {
+      const div = document.createElement("div");
+      div.textContent = texto;
+      div.style.fontSize = "11px";
+      div.style.fontWeight = "600";
+      div.style.color = "var(--text-soft)";
+      div.style.marginTop = "10px";
+      div.style.width = "100%";
+      tabsCarpetas.appendChild(div);
+    }
+
+    agregarEtiqueta("Egresos");
+    CARPETAS_EGRESOS.forEach((c) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const activo = !esPanelGeneral && currentCarpeta === c;
+      btn.className = "tab-btn" + (activo ? " active" : "");
+      btn.textContent = c;
+      btn.addEventListener("click", () => {
+        esPanelGeneral = false;
+        currentCarpeta = c;
+        initCarpetas();
+        cargarMovimientos();
+      });
+      tabsCarpetas.appendChild(btn);
+    });
+
+    agregarEtiqueta("Ingresos");
+    CARPETAS_INGRESOS.forEach((c) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const activo = !esPanelGeneral && currentCarpeta === c;
+      btn.className = "tab-btn" + (activo ? " active" : "");
+      btn.textContent = c;
+      btn.addEventListener("click", () => {
+        esPanelGeneral = false;
+        currentCarpeta = c;
+        initCarpetas();
+        cargarMovimientos();
+      });
+      tabsCarpetas.appendChild(btn);
+    });
+
+    TODAS_CARPETAS.forEach((c) => {
+      const opt = document.createElement("option");
+      opt.value = c;
+      opt.textContent = c;
+      inputCarpeta.appendChild(opt);
+    });
+
+    if (!esPanelGeneral && currentCarpeta) {
+      inputCarpeta.value = currentCarpeta;
+    } else {
+      inputCarpeta.value = CARPETAS_EGRESOS[0];
+    }
+  }
+
+  function initPeriodo() {
+    const hoy = new Date();
+    const anioActual = hoy.getFullYear();
+    const mesActual = hoy.getMonth() + 1;
+
+    const meses = [
+      "01 - Ene","02 - Feb","03 - Mar","04 - Abr","05 - May","06 - Jun",
+      "07 - Jul","08 - Ago","09 - Sep","10 - Oct","11 - Nov","12 - Dic",
+    ];
+
+    meses.forEach((texto, index) => {
+      const mesNum = index + 1;
+      const opt = document.createElement("option");
+      opt.value = mesNum;
+      opt.textContent = texto;
+      if (mesNum === mesActual) opt.selected = true;
+      selectMes.appendChild(opt);
+    });
+
+    for (let a = anioActual - 2; a <= anioActual + 2; a++) {
+      const opt = document.createElement("option");
+      opt.value = a;
+      opt.textContent = a;
+      if (a === anioActual) opt.selected = true;
+      selectAnio.appendChild(opt);
+    }
+
+    inputFecha.value = hoy.toISOString().slice(0, 10);
+  }
+
+  async function cargarMovimientos() {
+    const mes = Number(selectMes.value);
+    const anio = Number(selectAnio.value);
+
+    const inicio = `${anio}-${String(mes).padStart(2, "0")}-01`;
+    const fin = `${anio}-${String(mes).padStart(2, "0")}-31`;
+
+    let query = db
+      .from(TABLE_NAME)
+      .select("*")
+      .gte("fecha", inicio)
+      .lte("fecha", fin)
+      .order("fecha", { ascending: false });
+
+    if (!esPanelGeneral && currentCarpeta) {
+      query = query.eq("carpeta", currentCarpeta);
+    }
+
+    const { data, error } = await query;
+
+    if (error) {
+      console.error("Supabase error:", error);
+      alert("Error cargando movimientos: " + error.message);
+      return;
+    }
+
+    renderMovimientos(data || []);
+  }
+
+  function renderMovimientos(rows) {
+    tbodyMovimientos.innerHTML = "";
+
+    if (!esPanelGeneral && currentCarpeta) {
+      const totalCarpeta = rows.reduce(
+        (acc, r) => acc + Number(r.monto || 0),
+        0
+      );
+      carpetaTotal.textContent =
+        "Total " + currentCarpeta + " en este periodo: " + formatoMonto(totalCarpeta);
+    } else {
+      carpetaTotal.textContent = "";
+    }
+
+    if (!rows.length) {
+      const tr = document.createElement("tr");
+      const td = document.createElement("td");
+      td.colSpan = 6;
+      td.style.textAlign = "center";
+      td.style.color = "#9ca3af";
+      td.style.padding = "12px";
+      td.textContent = "Sin movimientos en este periodo.";
+      tr.appendChild(td);
+      tbodyMovimientos.appendChild(tr);
+
+      sumIngresos.textContent = formatoMonto(0);
+      sumEgresos.textContent = formatoMonto(0);
+      sumNeto.textContent = formatoMonto(0);
+      return;
+    }
+
+    let totalIngresos = 0;
+    let totalEgresos = 0;
+
+    rows.forEach((row) => {
+      const esIngresoTipo = row.tipo === "INGRESO";
+      const montoNum = Number(row.monto || 0);
+
+      if (esPanelGeneral) {
+        const esIngresoGrupo = CARPETAS_INGRESOS.includes(row.carpeta);
+        const esEgresoGrupo = CARPETAS_EGRESOS.includes(row.carpeta);
+
+        if (esIngresoGrupo) {
+          totalIngresos += montoNum;
+        } else if (esEgresoGrupo) {
+          totalEgresos += montoNum;
+        } else if (esIngresoTipo) {
+          totalIngresos += montoNum;
+        } else {
+          totalEgresos += montoNum;
+        }
+      } else {
+        if (esIngresoTipo) totalIngresos += montoNum;
+        else totalEgresos += montoNum;
+      }
+
+      const tr = document.createElement("tr");
+
+      const tdFecha = document.createElement("td");
+      tdFecha.textContent = formatoFechaYMD(row.fecha);
+      tr.appendChild(tdFecha);
+
+      const tdTipo = document.createElement("td");
+      const tag = document.createElement("span");
+      tag.className = esIngresoTipo ? "tag-ing" : "tag-egr";
+      tag.textContent = row.tipo || "";
+      tdTipo.appendChild(tag);
+      tr.appendChild(tdTipo);
+
+      const tdConcepto = document.createElement("td");
+      tdConcepto.textContent = row.concepto || "";
+      tr.appendChild(tdConcepto);
+
+      const tdMonto = document.createElement("td");
+      tdMonto.textContent =
+        (esIngresoTipo ? "+ " : "- ") + formatoMonto(montoNum);
+      tdMonto.style.color = esIngresoTipo ? "#4ade80" : "#fb7185";
+      tr.appendChild(tdMonto);
+
+      const tdNotas = document.createElement("td");
+      tdNotas.textContent = row.notas || "";
+      tr.appendChild(tdNotas);
+
+      const tdAcciones = document.createElement("td");
+      const wrapAcciones = document.createElement("div");
+      wrapAcciones.className = "acciones";
+
+      const btnEdit = document.createElement("button");
+      btnEdit.textContent = "Editar";
+      btnEdit.addEventListener("click", () => editarMovimiento(row));
+
+      const btnDel = document.createElement("button");
+      btnDel.textContent = "Borrar";
+      btnDel.classList.add("danger");
+      btnDel.addEventListener("click", () => borrarMovimiento(row.id));
+
+      wrapAcciones.appendChild(btnEdit);
+      wrapAcciones.appendChild(btnDel);
+      tdAcciones.appendChild(wrapAcciones);
+      tr.appendChild(tdAcciones);
+
+      tbodyMovimientos.appendChild(tr);
+    });
+
+    const neto = totalIngresos - totalEgresos;
+
+    sumIngresos.textContent = formatoMonto(totalIngresos);
+    sumEgresos.textContent = formatoMonto(totalEgresos);
+    sumNeto.textContent = formatoMonto(neto);
+  }
+
+  async function onSubmitMovimiento(e) {
+    e.preventDefault();
+
+    const carpeta = inputCarpeta.value;
+    const tipo = inputTipo.value;
+    const concepto = inputConcepto.value.trim();
+    const fecha =
+      inputFecha.value || new Date().toISOString().slice(0, 10);
+    const montoNum = parseFloat(inputMonto.value);
+    const notas = inputNotas.value.trim() || null;
+
+    if (!carpeta || !tipo || !concepto || isNaN(montoNum)) {
+      alert("Completa los campos obligatorios.");
+      return;
+    }
+
+    const categoria = "General";
+
+    const { error } = await db.from(TABLE_NAME).insert([
+      {
+        carpeta,
+        tipo,
+        categoria,
+        concepto,
+        fecha,
+        monto: montoNum,
+        notas,
+      },
+    ]);
+
+    if (error) {
+      console.error("Supabase insert error:", error);
+      alert("Error guardando movimiento: " + error.message);
+      return;
+    }
+
+    inputConcepto.value = "";
+    inputMonto.value = "";
+    inputNotas.value = "";
+
+    await cargarMovimientos();
+  }
+
+  async function editarMovimiento(row) {
+    const nuevoTipo = prompt(
+      "Tipo (INGRESO / EGRESO):",
+      row.tipo || "INGRESO"
+    );
+    if (!nuevoTipo) return;
+
+    const nuevoConcepto = prompt(
+      "Concepto:",
+      row.concepto || ""
+    );
+    if (nuevoConcepto === null) return;
+
+    const nuevoMontoStr = prompt(
+      "Monto:",
+      row.monto != null ? row.monto : ""
+    );
+    if (nuevoMontoStr === null) return;
+    const nuevoMonto = parseFloat(nuevoMontoStr);
+    if (isNaN(nuevoMonto)) {
+      alert("Monto inválido.");
+      return;
+    }
+
+    const nuevasNotas = prompt(
+      "Notas:",
+      row.notas || ""
+    );
+    if (nuevasNotas === null) return;
+
+    const categoria = row.categoria || "General";
+
+    const { error } = await db
+      .from(TABLE_NAME)
+      .update({
+        tipo: nuevoTipo,
+        concepto: nuevoConcepto,
+        monto: nuevoMonto,
+        notas: nuevasNotas || null,
+        categoria,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", row.id);
+
+    if (error) {
+      console.error("Supabase update error:", error);
+      alert("Error actualizando movimiento: " + error.message);
+      return;
+    }
+
+    await cargarMovimientos();
+  }
+
+  async function borrarMovimiento(id) {
+    if (!confirm("¿Seguro que quieres borrar este movimiento?")) return;
+
+    const { error } = await db
+      .from(TABLE_NAME)
+      .delete()
+      .eq("id", id);
+
+    if (error) {
+      console.error("Supabase delete error:", error);
+      alert("Error borrando movimiento: " + error.message);
+      return;
+    }
+
+    await cargarMovimientos();
+  }
+
+  function initEventos() {
+    formMovimiento.addEventListener("submit", onSubmitMovimiento);
+    btnRefrescar.addEventListener("click", cargarMovimientos);
+    selectMes.addEventListener("change", cargarMovimientos);
+    selectAnio.addEventListener("change", cargarMovimientos);
+  }
+
+  async function init() {
+    initTheme();
+    initCarpetas();
+    initPeriodo();
+    initEventos();
+    await cargarMovimientos();
+  }
+
+  init();
+</script>
+</body>
+</html>
